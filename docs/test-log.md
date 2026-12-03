@@ -200,7 +200,15 @@ The space was Meeting Room 1 (202M) on Monday 7 December.
 1. **Signing in to the live app with a password.** The AI did not type passwords. The live request form, My requests and Review screens were not used with real accounts. The same screens were tested in demo mode, and the live rules were tested directly in the database (section 3). **To do:** sign in as each test account and repeat D1–D12 against the live system.
 2. **Two reviewers pressing Approve at the same moment** (README manual test 2). The SQL tests ran in one session. The guards are the database exclusion constraint (check 21 proves it refuses a second overlapping confirmed booking) and a per-space lock in the functions. **To do:** two browsers, two reviewer accounts, press Approve together, and confirm exactly one succeeds.
 3. **A real device offline, and installing the app.** Offline was simulated (an offline event, and stopping the server). The install prompt was not used. **To do:** after deploying, install on a phone and a laptop, turn Wi-Fi off, browse, and try to send.
-4. **The deployed HTTPS site.** The app is not deployed yet.
+4. **The deployed HTTPS site.** Deployed on 3 Dec 2026 to https://henrywei57.github.io/campusbook-pas/ (GitHub Pages). Checked while signed out:
+   - it opens in live mode over HTTPS,
+   - the service worker controls the page,
+   - the install manifest's start URL and scope match the site,
+   - Supabase answers from this address,
+   - the sign-in form shows,
+   - there are no console errors.
+
+   Signed-in use and installing it on a device are still to do (items 1 and 3).
 5. **Real users.** No PAS student or staff member has used it. Their feedback is still needed.
 6. **A real screen reader.** Only the browser's accessibility tree was checked.
 7. **Teacher approvals.** The 8 requestable spaces, the booking rules and the single reviewer role are still prototype assumptions (`ASSUMPTIONS_APPROVED = false`). Sharing the map publicly needs approval.

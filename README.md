@@ -46,10 +46,17 @@ Demo tools (Account page) can simulate a failed connection or a lost reply.
 
 ## 3. Deploy (HTTPS)
 
-1. Push the folder to GitHub.
-2. In Vercel, choose **Add New → Project** and import the repo.
-3. Set Framework to **Other**. Leave the build command empty. The output directory is the repo root.
-4. Vercel serves it over HTTPS. `vercel.json` stops the service worker from being cached.
+**Live site:** https://henrywei57.github.io/campusbook-pas/ (GitHub Pages, from the `main` branch).
+**Code:** https://github.com/henrywei57/campusbook-pas
+
+To publish a change, commit it and push to `main`. Pages rebuilds in about a minute. Open copies of the app pick up the new version on their next visit (the service worker fetches from the network first).
+
+How it is set up:
+1. The repo's **Settings → Pages** publishes from branch `main`, folder `/` (root).
+2. `.nojekyll` tells Pages to serve the files as they are, with no build step.
+3. All paths in the app are relative (`./`), so it works under `/campusbook-pas/`.
+
+Alternative: Vercel. Choose **Add New → Project**, import the repo, and set Framework to **Other** with an empty build command. `vercel.json` sets the service-worker cache header there.
 
 **Install test:**
 - Chrome or Edge on a computer: use the install icon in the address bar, or **Account → Install CampusBook**.
