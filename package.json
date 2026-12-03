@@ -1,0 +1,16 @@
+{
+  "name": "campusbook-pas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CampusBook — find and request PAS spaces. PAS classroom prototype; bookings are for testing only.",
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "seed": "node scripts/build-seed.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.16"
+  }
+}
